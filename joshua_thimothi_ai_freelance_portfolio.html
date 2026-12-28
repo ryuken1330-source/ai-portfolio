@@ -1,0 +1,1215 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Joshua Thimothi | AI-Assisted Freelance Portfolio</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter & Plus Jakarta Sans -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        display: ['Plus Jakarta Sans', 'sans-serif'],
+                    },
+                    colors: {
+                        navy: {
+                            950: '#0b0f19',
+                            900: '#111827',
+                            800: '#161f33',
+                            700: '#1f2a44',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Custom subtle scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #0b0f19;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #1f2a44;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #334155;
+        }
+
+        /* Ambient background glows */
+        .hero-glow {
+            background: radial-gradient(circle at 20% 25%, rgba(16, 185, 129, 0.14) 0%, transparent 45%),
+                        radial-gradient(circle at 80% 15%, rgba(99, 102, 241, 0.16) 0%, transparent 45%);
+        }
+
+        /* Smooth modal animation */
+        .modal-enter {
+            animation: modalFadeIn 0.22s ease-out forwards;
+        }
+        @keyframes modalFadeIn {
+            from { opacity: 0; transform: scale(0.97); }
+            to { opacity: 1; transform: scale(1); }
+        }
+    </style>
+</head>
+<body class="bg-navy-950 text-slate-200 font-sans antialiased selection:bg-emerald-500/30 selection:text-emerald-200">
+
+    <!-- Sticky Navigation Bar -->
+    <header class="sticky top-0 z-40 w-full border-b border-slate-800/80 bg-navy-950/80 backdrop-blur-md">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16">
+                <!-- Brand Logo -->
+                <a href="#home" class="flex items-center gap-2.5 group">
+                    <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-emerald-500 to-indigo-600 flex items-center justify-center font-display font-bold text-white shadow-lg shadow-emerald-500/20 group-hover:scale-105 transition-transform">
+                        JT
+                    </div>
+                    <div class="leading-tight">
+                        <span class="font-display font-bold text-white tracking-tight block text-sm sm:text-base">Joshua Thimothi</span>
+                        <span class="text-[11px] text-emerald-400 font-medium block">AI Freelance Studio</span>
+                    </div>
+                </a>
+
+                <!-- Desktop Navigation Links -->
+                <nav class="hidden md:flex items-center gap-7 text-sm font-medium text-slate-300">
+                    <a href="#home" class="hover:text-emerald-400 transition-colors">Home</a>
+                    <a href="#portfolio" class="hover:text-emerald-400 transition-colors">Portfolio</a>
+                    <a href="#services" class="hover:text-emerald-400 transition-colors">Services</a>
+                    <a href="#about" class="hover:text-emerald-400 transition-colors">About</a>
+                    <a href="#contact" class="hover:text-emerald-400 transition-colors">Contact</a>
+                </nav>
+
+                <!-- Desktop CTA + Mobile Menu Button -->
+                <div class="flex items-center gap-3">
+                    <a href="#contact" class="hidden sm:inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-gradient-to-r from-emerald-500 to-teal-500 text-navy-950 font-semibold text-sm hover:from-emerald-400 hover:to-teal-400 transition-all shadow-lg shadow-emerald-500/20">
+                        <span>Hire Me</span>
+                        <i data-lucide="arrow-up-right" class="w-4 h-4"></i>
+                    </a>
+                    <button id="mobile-menu-btn" aria-label="Toggle Menu" class="md:hidden p-2 rounded-lg text-slate-300 hover:bg-slate-800 hover:text-white transition-colors">
+                        <i data-lucide="menu" class="w-6 h-6"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mobile Dropdown Navigation -->
+        <div id="mobile-menu" class="hidden md:hidden border-t border-slate-800 bg-navy-900/95 px-4 pt-2 pb-4 space-y-1">
+            <a href="#home" class="mobile-link block px-3 py-2.5 rounded-lg text-sm font-medium text-slate-200 hover:bg-slate-800 hover:text-emerald-400">Home</a>
+            <a href="#portfolio" class="mobile-link block px-3 py-2.5 rounded-lg text-sm font-medium text-slate-200 hover:bg-slate-800 hover:text-emerald-400">Portfolio</a>
+            <a href="#services" class="mobile-link block px-3 py-2.5 rounded-lg text-sm font-medium text-slate-200 hover:bg-slate-800 hover:text-emerald-400">Services</a>
+            <a href="#about" class="mobile-link block px-3 py-2.5 rounded-lg text-sm font-medium text-slate-200 hover:bg-slate-800 hover:text-emerald-400">About</a>
+            <a href="#contact" class="mobile-link block px-3 py-2.5 rounded-lg text-sm font-medium text-emerald-400 hover:bg-slate-800">Contact / Hire Me</a>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section id="home" class="relative overflow-hidden hero-glow pt-16 pb-20 sm:pt-24 sm:pb-28 border-b border-slate-800/60">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="max-w-4xl mx-auto text-center">
+                <!-- Status Pill -->
+                <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-slate-800/80 border border-slate-700/80 text-xs sm:text-sm font-medium text-emerald-300 mb-6">
+                    <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+                    Available for Freelance Projects &bull; Chennai, Tamil Nadu, India
+                </div>
+
+                <!-- Headline -->
+                <h1 class="font-display text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight text-white leading-[1.12] mb-6">
+                    Joshua Thimothi &mdash;
+                    <span class="bg-gradient-to-r from-emerald-400 via-teal-300 to-indigo-400 bg-clip-text text-transparent">AI-Assisted Freelance Services</span>
+                </h1>
+
+                <!-- Subheadline -->
+                <p class="text-base sm:text-lg lg:text-xl text-slate-300 max-w-2xl mx-auto leading-relaxed mb-9">
+                    I help e-commerce sellers, small businesses, creators, and job seekers turn raw photos, rough ideas, outdated resumes, and messy data into polished, commercial-ready assets—fast.
+                </p>
+
+                <!-- CTA Buttons -->
+                <div class="flex flex-col sm:flex-row items-center justify-center gap-4 mb-12">
+                    <a href="#portfolio" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-xl bg-gradient-to-r from-emerald-500 to-teal-500 text-navy-950 font-bold text-sm sm:text-base hover:from-emerald-400 hover:to-teal-400 transition-all shadow-xl shadow-emerald-500/20">
+                        <i data-lucide="layout-grid" class="w-4 h-4"></i>
+                        <span>View Portfolio</span>
+                    </a>
+                    <a href="#contact" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-xl bg-slate-800/80 border border-slate-700 text-white font-semibold text-sm sm:text-base hover:bg-slate-700/80 hover:border-slate-600 transition-all">
+                        <i data-lucide="send" class="w-4 h-4 text-emerald-400"></i>
+                        <span>Contact</span>
+                    </a>
+                </div>
+
+                <!-- Trust Badges -->
+                <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 sm:gap-4 max-w-3xl mx-auto pt-6 border-t border-slate-800/80">
+                    <div class="flex items-center justify-center gap-2 text-xs sm:text-sm text-slate-300">
+                        <i data-lucide="zap" class="w-4 h-4 text-emerald-400 shrink-0"></i>
+                        <span>24–72h Turnaround</span>
+                    </div>
+                    <div class="flex items-center justify-center gap-2 text-xs sm:text-sm text-slate-300">
+                        <i data-lucide="check-circle-2" class="w-4 h-4 text-teal-400 shrink-0"></i>
+                        <span>Before & After Proof</span>
+                    </div>
+                    <div class="flex items-center justify-center gap-2 text-xs sm:text-sm text-slate-300">
+                        <i data-lucide="shield-check" class="w-4 h-4 text-indigo-400 shrink-0"></i>
+                        <span>Fixed-Scope Pricing</span>
+                    </div>
+                    <div class="flex items-center justify-center gap-2 text-xs sm:text-sm text-slate-300">
+                        <i data-lucide="sparkles" class="w-4 h-4 text-emerald-400 shrink-0"></i>
+                        <span>Human-Reviewed AI</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Portfolio Section -->
+    <section id="portfolio" class="py-20 sm:py-24 bg-navy-900/40 border-b border-slate-800/60">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <!-- Section Header -->
+            <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
+                <div>
+                    <span class="text-emerald-400 text-xs sm:text-sm font-semibold uppercase tracking-widest">Selected Work</span>
+                    <h2 class="font-display text-3xl sm:text-4xl font-bold text-white mt-2">Featured Portfolio Gallery</h2>
+                    <p class="text-slate-400 mt-2 max-w-xl text-sm sm:text-base">
+                        Click any showcase card to inspect the full-resolution before-and-after transformation, tools used, and deliverable breakdown.
+                    </p>
+                </div>
+
+                <!-- Category Filter Pills -->
+                <div class="flex flex-wrap gap-2" id="portfolio-filters">
+                    <button data-filter="all" class="filter-btn px-4 py-2 rounded-full text-xs sm:text-sm font-semibold transition-all bg-emerald-500 text-navy-950 shadow-md shadow-emerald-500/20">
+                        All
+                    </button>
+                    <button data-filter="design" class="filter-btn px-4 py-2 rounded-full text-xs sm:text-sm font-semibold transition-all bg-slate-800/90 text-slate-300 hover:bg-slate-700 hover:text-white border border-slate-700/80">
+                        Design &amp; Photo
+                    </button>
+                    <button data-filter="content" class="filter-btn px-4 py-2 rounded-full text-xs sm:text-sm font-semibold transition-all bg-slate-800/90 text-slate-300 hover:bg-slate-700 hover:text-white border border-slate-700/80">
+                        Content
+                    </button>
+                    <button data-filter="career" class="filter-btn px-4 py-2 rounded-full text-xs sm:text-sm font-semibold transition-all bg-slate-800/90 text-slate-300 hover:bg-slate-700 hover:text-white border border-slate-700/80">
+                        Career
+                    </button>
+                    <button data-filter="data" class="filter-btn px-4 py-2 rounded-full text-xs sm:text-sm font-semibold transition-all bg-slate-800/90 text-slate-300 hover:bg-slate-700 hover:text-white border border-slate-700/80">
+                        Data
+                    </button>
+                    <button data-filter="web" class="filter-btn px-4 py-2 rounded-full text-xs sm:text-sm font-semibold transition-all bg-slate-800/90 text-slate-300 hover:bg-slate-700 hover:text-white border border-slate-700/80">
+                        Web &amp; Apps
+                    </button>
+                </div>
+            </div>
+
+            <!-- Portfolio Grid -->
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-7" id="portfolio-grid">
+
+                <!-- Card 1: Product Photo Cleanup -->
+                <article class="portfolio-card group rounded-2xl bg-navy-900 border border-slate-700/70 overflow-hidden hover:border-emerald-500/50 transition-all duration-300 shadow-lg hover:shadow-emerald-500/10 cursor-pointer flex flex-col"
+                         data-category="design"
+                         data-id="1">
+                    <div class="relative overflow-hidden bg-slate-950 aspect-[4/3] select-none">
+                        <!-- Self-contained Before/After Mockup -->
+                        <div class="mockup-container w-full h-full flex transition-transform duration-500 group-hover:scale-[1.03]" data-mockup="1">
+                            <!-- BEFORE Side -->
+                            <div class="relative w-1/2 h-full bg-gradient-to-b from-stone-800 via-stone-700 to-stone-900 flex flex-col items-center justify-end p-3 border-r border-slate-950 overflow-hidden">
+                                <div class="absolute top-2.5 left-2.5 z-10 px-2 py-0.5 rounded bg-black/70 text-[9px] font-bold tracking-wide text-stone-300 uppercase">BEFORE: Phone Snap</div>
+                                <!-- Cluttered kitchen/counter shapes -->
+                                <div class="w-full h-1/3 bg-stone-600/40 absolute bottom-0 left-0 border-t border-stone-500/30"></div>
+                                <div class="absolute bottom-6 left-2 w-8 h-12 rounded-sm bg-emerald-900/50 border border-emerald-800/40 rotate-[-8deg] blur-[0.5px]"></div>
+                                <div class="absolute bottom-5 right-1 w-10 h-5 rounded bg-stone-500/50 rotate-[6deg] blur-[0.5px]"></div>
+                                <div class="absolute top-10 right-3 w-7 h-7 rounded-full bg-white/5 blur-[2px]"></div>
+                                <!-- Dim Dropper Bottle SVG -->
+                                <svg viewBox="0 0 80 120" class="w-16 h-24 relative z-10 mb-2 drop-shadow-md opacity-85">
+                                    <rect x="33" y="8" width="14" height="18" rx="6" fill="#1c1917"/>
+                                    <rect x="29" y="24" width="22" height="10" rx="2" fill="#292524"/>
+                                    <path d="M26 36 C20 42 18 52 18 62 L18 102 C18 109 24 114 32 114 L48 114 C56 114 62 109 62 102 L62 62 C62 52 60 42 54 36 Z" fill="#451a03" opacity="0.92"/>
+                                    <rect x="24" y="64" width="32" height="26" rx="2" fill="#d6d3d1" opacity="0.25"/>
+                                    <line x1="25" y1="45" x2="25" y2="100" stroke="#78350f" stroke-width="2" opacity="0.4"/>
+                                </svg>
+                            </div>
+                            <!-- AFTER Side -->
+                            <div class="relative w-1/2 h-full bg-gradient-to-br from-[#ede5d8] via-[#dfd3c3] to-[#cbbba7] flex flex-col items-center justify-end p-3 overflow-hidden">
+                                <!-- Warm Sunlight Diagonal Shadow -->
+                                <div class="absolute inset-0 bg-[linear-gradient(125deg,rgba(255,255,255,0.45)_0%,rgba(255,255,255,0)_45%,rgba(120,100,80,0.18)_100%)] pointer-events-none"></div>
+                                <div class="absolute -top-6 -right-4 w-24 h-24 bg-white/30 rounded-full blur-xl pointer-events-none"></div>
+                                <div class="absolute top-2.5 right-2.5 z-20 px-2 py-0.5 rounded bg-emerald-600 text-[9px] font-bold tracking-wide text-white shadow-sm">AFTER: Studio AI</div>
+                                <!-- Eucalyptus Leaves SVG -->
+                                <svg viewBox="0 0 120 80" class="w-full h-16 absolute bottom-4 left-0 z-0 opacity-90">
+                                    <path d="M5 70 Q30 50 55 30" stroke="#065f46" stroke-width="1.5" fill="none"/>
+                                    <ellipse cx="18" cy="54" rx="8" ry="5" transform="rotate(-30 18 54)" fill="#10b981" opacity="0.7"/>
+                                    <ellipse cx="32" cy="48" rx="9" ry="5.5" transform="rotate(-15 32 48)" fill="#059669" opacity="0.8"/>
+                                    <ellipse cx="28" cy="62" rx="7" ry="4.5" transform="rotate(20 28 62)" fill="#047857" opacity="0.75"/>
+                                    <path d="M115 72 Q92 52 72 34" stroke="#065f46" stroke-width="1.5" fill="none"/>
+                                    <ellipse cx="100" cy="54" rx="8" ry="5" transform="rotate(25 100 54)" fill="#10b981" opacity="0.7"/>
+                                    <ellipse cx="90" cy="64" rx="8" ry="5" transform="rotate(-18 90 64)" fill="#059669" opacity="0.8"/>
+                                </svg>
+                                <!-- Studio Amber Dropper Bottle SVG -->
+                                <svg viewBox="0 0 80 120" class="w-16 h-24 relative z-10 -mb-1 drop-shadow-[0_8px_12px_rgba(69,26,3,0.35)]">
+                                    <defs>
+                                        <linearGradient id="amberGrad1" x1="0" y1="0" x2="1" y2="0">
+                                            <stop offset="0%" stop-color="#78350f"/>
+                                            <stop offset="30%" stop-color="#d97706"/>
+                                            <stop offset="65%" stop-color="#b45309"/>
+                                            <stop offset="100%" stop-color="#451a03"/>
+                                        </linearGradient>
+                                    </defs>
+                                    <rect x="33" y="8" width="14" height="18" rx="6" fill="#18181b"/>
+                                    <rect x="29" y="24" width="22" height="10" rx="2" fill="#27272a"/>
+                                    <line x1="30" y1="27" x2="50" y2="27" stroke="#52525b" stroke-width="1"/>
+                                    <path d="M26 36 C20 42 18 52 18 62 L18 102 C18 109 24 114 32 114 L48 114 C56 114 62 109 62 102 L62 62 C62 52 60 42 54 36 Z" fill="url(#amberGrad1)"/>
+                                    <rect x="23" y="45" width="4" height="52" rx="2" fill="#fef3c7" opacity="0.45"/>
+                                    <rect x="52" y="49" width="2.5" height="44" rx="1.2" fill="#fde68a" opacity="0.3"/>
+                                    <rect x="24" y="64" width="32" height="24" rx="2" fill="#fafaf9" opacity="0.95"/>
+                                    <line x1="29" y1="72" x2="51" y2="72" stroke="#18181b" stroke-width="2"/>
+                                    <line x1="32" y1="79" x2="48" y2="79" stroke="#78716c" stroke-width="1.5"/>
+                                </svg>
+                                <!-- Travertine Stone Pedestal -->
+                                <div class="w-4/5 h-6 rounded-sm bg-gradient-to-b from-[#f5f0e6] to-[#d6cbb9] border-t border-white/80 shadow-[0_6px_10px_rgba(0,0,0,0.2)] relative z-10"></div>
+                            </div>
+                        </div>
+                        <div class="absolute inset-0 bg-gradient-to-t from-navy-950/60 via-transparent to-transparent pointer-events-none"></div>
+                        <span class="absolute bottom-3 left-3 px-2.5 py-0.5 rounded-full bg-navy-950/85 backdrop-blur-sm border border-emerald-500/40 text-emerald-300 text-[10px] font-semibold">
+                            Design &amp; Photo
+                        </span>
+                        <span class="absolute bottom-3 right-3 inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-navy-950/85 backdrop-blur-sm text-white text-[11px] font-medium opacity-0 group-hover:opacity-100 translate-y-1 group-hover:translate-y-0 transition-all">
+                            <i data-lucide="maximize-2" class="w-3 h-3 text-emerald-400"></i>
+                            Inspect
+                        </span>
+                    </div>
+                    <div class="p-6 flex-1 flex flex-col">
+                        <h3 class="font-display text-lg font-bold text-white group-hover:text-emerald-300 transition-colors mb-2">
+                            Product Photo Cleanup &amp; Mockups
+                        </h3>
+                        <p class="text-slate-400 text-sm leading-relaxed mb-4 flex-1">
+                            Transformed a cluttered smartphone photo into a studio-grade e-commerce asset with balanced lighting, natural stone staging, and commercial polish.
+                        </p>
+                        <div class="flex flex-wrap items-center gap-2 pt-3 border-t border-slate-700/60">
+                            <span class="px-2.5 py-1 rounded-md bg-navy-950 text-slate-300 text-xs font-medium border border-slate-700/80">Photoroom</span>
+                            <span class="px-2.5 py-1 rounded-md bg-navy-950 text-slate-300 text-xs font-medium border border-slate-700/80">Canva AI</span>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- Card 2: Social Media Carousels -->
+                <article class="portfolio-card group rounded-2xl bg-navy-900 border border-slate-700/70 overflow-hidden hover:border-indigo-500/50 transition-all duration-300 shadow-lg hover:shadow-indigo-500/10 cursor-pointer flex flex-col"
+                         data-category="content"
+                         data-id="2">
+                    <div class="relative overflow-hidden bg-gradient-to-br from-[#061820] via-[#0a232e] to-[#0f172a] aspect-[4/3] flex items-center justify-center p-4 select-none">
+                        <!-- Fanned 5-Slide Carousel Mockup -->
+                        <div class="relative w-full h-full flex items-center justify-center transition-transform duration-500 group-hover:scale-[1.03]">
+                            <!-- Slide 5 (far right) -->
+                            <div class="absolute right-2 w-[34%] h-[68%] rounded-lg bg-slate-900 border border-teal-500/30 shadow-lg p-2 flex flex-col justify-between translate-y-1 opacity-75">
+                                <span class="text-[7px] text-emerald-400 font-bold">5/5</span>
+                                <div class="text-center">
+                                    <div class="text-[8px] font-bold text-white leading-tight mb-1">Ready?</div>
+                                    <div class="px-1.5 py-0.5 rounded bg-emerald-500 text-navy-950 text-[6.5px] font-bold inline-block">FOLLOW</div>
+                                </div>
+                                <div class="h-1 w-full bg-slate-800 rounded"></div>
+                            </div>
+                            <!-- Slide 4 -->
+                            <div class="absolute right-[13%] w-[36%] h-[72%] rounded-lg bg-slate-100 border border-slate-300 shadow-lg p-2 flex flex-col justify-between opacity-90">
+                                <div class="flex justify-between items-center">
+                                    <span class="text-[7px] font-bold text-teal-700">03</span>
+                                    <span class="text-[6px] text-slate-500">4/5</span>
+                                </div>
+                                <div>
+                                    <div class="text-[8.5px] font-extrabold text-slate-900 leading-tight">Email AI</div>
+                                    <div class="mt-1 space-y-0.5">
+                                        <div class="h-1 w-full bg-slate-300 rounded"></div>
+                                        <div class="h-1 w-4/5 bg-slate-300 rounded"></div>
+                                    </div>
+                                </div>
+                                <div class="h-1.5 w-8 bg-teal-600 rounded"></div>
+                            </div>
+                            <!-- Slide 3 -->
+                            <div class="absolute right-[25%] w-[38%] h-[76%] rounded-lg bg-gradient-to-b from-teal-900 to-slate-900 border border-emerald-400/40 shadow-xl p-2 flex flex-col justify-between">
+                                <div class="flex justify-between items-center">
+                                    <span class="text-[7px] font-bold text-emerald-300">02</span>
+                                    <span class="text-[6px] text-teal-200/70">3/5</span>
+                                </div>
+                                <div>
+                                    <div class="text-[8.5px] font-extrabold text-white leading-tight">Repurposing</div>
+                                    <div class="mt-1 flex gap-1">
+                                        <div class="h-4 flex-1 rounded bg-teal-700/60 border border-emerald-400/30"></div>
+                                        <div class="h-4 flex-1 rounded bg-teal-700/60 border border-emerald-400/30"></div>
+                                    </div>
+                                </div>
+                                <div class="h-1 w-10 bg-emerald-400 rounded"></div>
+                            </div>
+                            <!-- Slide 2 -->
+                            <div class="absolute left-[22%] w-[39%] h-[80%] rounded-lg bg-white border border-slate-200 shadow-xl p-2.5 flex flex-col justify-between">
+                                <div class="flex justify-between items-center">
+                                    <span class="text-[7px] font-bold text-emerald-600">01</span>
+                                    <span class="text-[6px] text-slate-400">2/5</span>
+                                </div>
+                                <div>
+                                    <div class="text-[9px] font-extrabold text-slate-900 leading-tight mb-1">Lead Capture</div>
+                                    <div class="space-y-1">
+                                        <div class="flex items-center gap-1"><span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span><div class="h-1 flex-1 bg-slate-300 rounded"></div></div>
+                                        <div class="flex items-center gap-1"><span class="w-1.5 h-1.5 rounded-full bg-indigo-500"></span><div class="h-1 w-3/4 bg-slate-300 rounded"></div></div>
+                                    </div>
+                                </div>
+                                <div class="h-1.5 w-10 bg-slate-900 rounded"></div>
+                            </div>
+                            <!-- Slide 1 (Hero Front Left) -->
+                            <div class="absolute left-2 w-[45%] h-[86%] rounded-xl bg-gradient-to-br from-[#0f3d3e] via-[#0b2b34] to-[#0b0f19] border border-emerald-400/50 shadow-2xl p-3 flex flex-col justify-between z-20">
+                                <div class="flex items-center justify-between">
+                                    <span class="px-1.5 py-0.5 rounded bg-emerald-500/20 text-emerald-300 text-[6.5px] font-bold uppercase tracking-wider">AI Guide</span>
+                                    <span class="text-[7px] text-slate-300 font-medium">1/5</span>
+                                </div>
+                                <div>
+                                    <div class="font-display text-[11px] sm:text-xs font-extrabold text-white leading-tight">
+                                        5 AI Workflows That Save <span class="text-emerald-400">15+ Hrs/Week</span>
+                                    </div>
+                                    <!-- Gear / Network SVG Icon -->
+                                    <svg viewBox="0 0 80 32" class="w-full h-7 mt-2 opacity-90">
+                                        <circle cx="18" cy="16" r="7" fill="none" stroke="#10b981" stroke-width="1.8" stroke-dasharray="3 2"/>
+                                        <circle cx="18" cy="16" r="2.5" fill="#10b981"/>
+                                        <line x1="25" y1="16" x2="37" y2="10" stroke="#6366f1" stroke-width="1.5"/>
+                                        <line x1="25" y1="16" x2="37" y2="22" stroke="#10b981" stroke-width="1.5"/>
+                                        <circle cx="40" cy="10" r="3" fill="#6366f1"/>
+                                        <circle cx="40" cy="22" r="3" fill="#34d399"/>
+                                        <line x1="43" y1="10" x2="58" y2="16" stroke="#94a3b8" stroke-width="1.2"/>
+                                        <line x1="43" y1="22" x2="58" y2="16" stroke="#94a3b8" stroke-width="1.2"/>
+                                        <rect x="58" y="10" width="14" height="12" rx="3" fill="#10b981" opacity="0.25" stroke="#10b981" stroke-width="1.2"/>
+                                    </svg>
+                                </div>
+                                <div class="inline-flex items-center gap-1 self-start px-2 py-0.5 rounded-full bg-white text-navy-950 text-[7px] font-bold">
+                                    Swipe &rarr;
+                                </div>
+                            </div>
+                        </div>
+                        <span class="absolute bottom-3 left-3 px-2.5 py-0.5 rounded-full bg-navy-950/85 backdrop-blur-sm border border-indigo-500/40 text-indigo-300 text-[10px] font-semibold z-30">
+                            Content
+                        </span>
+                        <span class="absolute bottom-3 right-3 inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-navy-950/85 backdrop-blur-sm text-white text-[11px] font-medium opacity-0 group-hover:opacity-100 translate-y-1 group-hover:translate-y-0 transition-all z-30">
+                            <i data-lucide="maximize-2" class="w-3 h-3 text-indigo-400"></i>
+                            Inspect
+                        </span>
+                    </div>
+                    <div class="p-6 flex-1 flex flex-col">
+                        <h3 class="font-display text-lg font-bold text-white group-hover:text-indigo-300 transition-colors mb-2">
+                            Social Media Carousels &amp; Posts
+                        </h3>
+                        <p class="text-slate-400 text-sm leading-relaxed mb-4 flex-1">
+                            Designed a scroll-stopping Instagram &amp; LinkedIn carousel featuring a bold hook slide, clean visual workflow breakdowns, and a clear CTA slide.
+                        </p>
+                        <div class="flex flex-wrap items-center gap-2 pt-3 border-t border-slate-700/60">
+                            <span class="px-2.5 py-1 rounded-md bg-navy-950 text-slate-300 text-xs font-medium border border-slate-700/80">Canva AI</span>
+                            <span class="px-2.5 py-1 rounded-md bg-navy-950 text-slate-300 text-xs font-medium border border-slate-700/80">ChatGPT / Claude</span>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- Card 3: Resume & LinkedIn Makeover -->
+                <article class="portfolio-card group rounded-2xl bg-navy-900 border border-slate-700/70 overflow-hidden hover:border-teal-500/50 transition-all duration-300 shadow-lg hover:shadow-teal-500/10 cursor-pointer flex flex-col"
+                         data-category="career"
+                         data-id="3">
+                    <div class="relative overflow-hidden bg-slate-200 aspect-[4/3] p-3 flex items-center justify-center gap-2 select-none">
+                        <div class="w-full h-full flex gap-2 transition-transform duration-500 group-hover:scale-[1.03]">
+                            <!-- BEFORE CV -->
+                            <div class="w-[44%] h-full bg-white rounded-md shadow-sm border border-slate-300 p-2 flex flex-col relative overflow-hidden">
+                                <span class="self-start px-1.5 py-0.5 rounded bg-rose-100 text-rose-700 text-[7px] font-bold uppercase mb-1.5">BEFORE</span>
+                                <div class="text-[8px] font-serif font-bold text-slate-800">Alex Rivera</div>
+                                <div class="text-[5.5px] text-slate-500 mb-1.5">123 Street, Old Format CV</div>
+                                <div class="space-y-1 opacity-75">
+                                    <div class="h-1 w-full bg-slate-400 rounded-sm"></div>
+                                    <div class="h-1 w-full bg-slate-400 rounded-sm"></div>
+                                    <div class="h-1 w-11/12 bg-slate-400 rounded-sm"></div>
+                                    <div class="h-1 w-full bg-slate-400 rounded-sm"></div>
+                                    <div class="h-1 w-full bg-slate-400 rounded-sm"></div>
+                                    <div class="h-1 w-4/5 bg-slate-400 rounded-sm"></div>
+                                    <div class="pt-1 h-1 w-full bg-slate-300 rounded-sm"></div>
+                                    <div class="h-1 w-full bg-slate-300 rounded-sm"></div>
+                                    <div class="h-1 w-full bg-slate-300 rounded-sm"></div>
+                                    <div class="h-1 w-10/12 bg-slate-300 rounded-sm"></div>
+                                    <div class="h-1 w-full bg-slate-300 rounded-sm"></div>
+                                </div>
+                            </div>
+                            <!-- AFTER ATS CV + LinkedIn Card -->
+                            <div class="w-[56%] h-full bg-white rounded-md shadow-md border border-teal-500/40 p-2.5 flex flex-col relative overflow-hidden">
+                                <div class="flex items-center justify-between border-b-2 border-slate-900 pb-1.5 mb-1.5">
+                                    <div>
+                                        <div class="text-[9px] font-display font-extrabold text-slate-900 leading-none">ALEX RIVERA</div>
+                                        <div class="text-[6px] text-teal-700 font-semibold mt-0.5">Operations Lead</div>
+                                    </div>
+                                    <span class="px-1.5 py-0.5 rounded bg-emerald-100 text-emerald-800 text-[6px] font-bold uppercase">AFTER: ATS</span>
+                                </div>
+                                <div class="text-[6px] font-bold text-slate-700 uppercase tracking-wider mb-1">Core Skills</div>
+                                <div class="flex flex-wrap gap-1 mb-2">
+                                    <span class="px-1 py-0.2 rounded bg-slate-100 text-slate-700 text-[5.5px] font-semibold border border-slate-200">Operations</span>
+                                    <span class="px-1 py-0.2 rounded bg-slate-100 text-slate-700 text-[5.5px] font-semibold border border-slate-200">Analytics</span>
+                                    <span class="px-1 py-0.2 rounded bg-slate-100 text-slate-700 text-[5.5px] font-semibold border border-slate-200">KPIs</span>
+                                </div>
+                                <div class="text-[6px] font-bold text-slate-700 uppercase tracking-wider mb-1">Impact</div>
+                                <ul class="space-y-1 text-[5.5px] text-slate-600">
+                                    <li class="flex items-center gap-1"><span class="w-1 h-1 rounded-full bg-emerald-500 shrink-0"></span>Cut process time by <strong class="text-slate-900">34%</strong></li>
+                                    <li class="flex items-center gap-1"><span class="w-1 h-1 rounded-full bg-emerald-500 shrink-0"></span>Managed <strong class="text-slate-900">$250K</strong> budget</li>
+                                </ul>
+                                <!-- Overlapping LinkedIn Card -->
+                                <div class="absolute bottom-2 right-2 w-[68%] rounded-md bg-white border border-slate-200 shadow-lg p-1.5 flex items-center gap-1.5">
+                                    <div class="w-5 h-5 rounded-full bg-gradient-to-br from-indigo-500 to-teal-500 text-white flex items-center justify-center text-[6px] font-bold shrink-0">AR</div>
+                                    <div class="min-w-0">
+                                        <div class="text-[6.5px] font-bold text-slate-900 truncate">Alex Rivera</div>
+                                        <div class="text-[5px] text-sky-600 font-semibold truncate">in &bull; Profile Optimized</div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <span class="absolute bottom-3 left-3 px-2.5 py-0.5 rounded-full bg-navy-950/90 border border-teal-500/40 text-teal-300 text-[10px] font-semibold">
+                            Career
+                        </span>
+                        <span class="absolute bottom-3 right-3 inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-navy-950/90 text-white text-[11px] font-medium opacity-0 group-hover:opacity-100 translate-y-1 group-hover:translate-y-0 transition-all">
+                            <i data-lucide="maximize-2" class="w-3 h-3 text-teal-400"></i>
+                            Inspect
+                        </span>
+                    </div>
+                    <div class="p-6 flex-1 flex flex-col">
+                        <h3 class="font-display text-lg font-bold text-white group-hover:text-teal-300 transition-colors mb-2">
+                            Resume &amp; LinkedIn Makeover
+                        </h3>
+                        <p class="text-slate-400 text-sm leading-relaxed mb-4 flex-1">
+                            Restructured a dense, unformatted Word CV into an ATS-friendly executive layout paired with a sharp, keyword-aligned LinkedIn headline and About section.
+                        </p>
+                        <div class="flex flex-wrap items-center gap-2 pt-3 border-t border-slate-700/60">
+                            <span class="px-2.5 py-1 rounded-md bg-navy-950 text-slate-300 text-xs font-medium border border-slate-700/80">Claude / Gemini</span>
+                            <span class="px-2.5 py-1 rounded-md bg-navy-950 text-slate-300 text-xs font-medium border border-slate-700/80">ATS Formatting</span>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- Card 4: Data Entry & Spreadsheet Automation -->
+                <article class="portfolio-card group rounded-2xl bg-navy-900 border border-slate-700/70 overflow-hidden hover:border-emerald-500/50 transition-all duration-300 shadow-lg hover:shadow-emerald-500/10 cursor-pointer flex flex-col"
+                         data-category="data"
+                         data-id="4">
+                    <div class="relative overflow-hidden bg-slate-100 aspect-[4/3] p-3 flex gap-2 select-none">
+                        <div class="w-full h-full flex gap-2 transition-transform duration-500 group-hover:scale-[1.03]">
+                            <!-- BEFORE: Tilted Messy Receipts/Notes -->
+                            <div class="relative w-[36%] h-full bg-slate-200/80 rounded-md p-1.5 overflow-hidden border border-slate-300 flex flex-col items-center justify-center">
+                                <span class="absolute top-1.5 left-1.5 z-20 px-1.5 py-0.5 rounded bg-amber-100 text-amber-800 text-[6.5px] font-bold uppercase">BEFORE</span>
+                                <div class="w-16 h-20 bg-white border border-slate-300 shadow-sm p-1.5 rotate-[-10deg] -mb-10">
+                                    <div class="text-[5px] font-bold text-slate-500">RECEIPT</div>
+                                    <div class="mt-1 space-y-1">
+                                        <div class="h-0.5 w-full bg-slate-300"></div>
+                                        <div class="h-0.5 w-4/5 bg-slate-300"></div>
+                                        <div class="h-0.5 w-full bg-slate-300"></div>
+                                    </div>
+                                </div>
+                                <div class="w-16 h-20 bg-amber-50 border border-amber-200 shadow-sm p-1.5 rotate-[8deg] relative z-10">
+                                    <div class="text-[5px] font-bold text-amber-700">RAW NOTE</div>
+                                    <div class="mt-1 space-y-1">
+                                        <div class="h-0.5 w-full bg-amber-300"></div>
+                                        <div class="h-0.5 w-2/3 bg-amber-300"></div>
+                                        <div class="h-0.5 w-full bg-amber-300"></div>
+                                    </div>
+                                </div>
+                            </div>
+                            <!-- AFTER: Google Sheets KPI Dashboard -->
+                            <div class="w-[64%] h-full bg-white rounded-md border border-emerald-500/40 shadow-md overflow-hidden flex flex-col">
+                                <div class="bg-emerald-700 text-white px-2 py-1 flex items-center justify-between">
+                                    <span class="text-[7px] font-bold">Q3 Sales Tracker.xlsx</span>
+                                    <span class="text-[6px] bg-emerald-500/40 px-1 rounded">AFTER</span>
+                                </div>
+                                <div class="p-2 flex-1 flex flex-col gap-1.5">
+                                    <!-- KPI Cards -->
+                                    <div class="grid grid-cols-2 gap-1.5">
+                                        <div class="rounded bg-emerald-50 border border-emerald-200 p-1">
+                                            <div class="text-[5px] text-emerald-700 font-semibold">Revenue</div>
+                                            <div class="text-[9px] font-extrabold text-emerald-900">$52,480</div>
+                                        </div>
+                                        <div class="rounded bg-indigo-50 border border-indigo-200 p-1">
+                                            <div class="text-[5px] text-indigo-700 font-semibold">Clean Rows</div>
+                                            <div class="text-[9px] font-extrabold text-indigo-900">1,420</div>
+                                        </div>
+                                    </div>
+                                    <!-- Mini Status Table -->
+                                    <div class="text-[5.5px] space-y-0.5">
+                                        <div class="flex items-center justify-between px-1 py-0.5 bg-slate-50 rounded">
+                                            <span class="font-semibold text-slate-700">INV-104</span>
+                                            <span class="px-1 rounded-full bg-emerald-100 text-emerald-700 font-bold">Paid</span>
+                                        </div>
+                                        <div class="flex items-center justify-between px-1 py-0.5 bg-slate-50 rounded">
+                                            <span class="font-semibold text-slate-700">INV-105</span>
+                                            <span class="px-1 rounded-full bg-amber-100 text-amber-700 font-bold">Pending</span>
+                                        </div>
+                                    </div>
+                                    <!-- Inline SVG Bar/Line Chart -->
+                                    <svg viewBox="0 0 120 34" class="w-full h-7 mt-auto">
+                                        <rect x="8" y="20" width="12" height="14" rx="2" fill="#10b981" opacity="0.4"/>
+                                        <rect x="28" y="14" width="12" height="20" rx="2" fill="#10b981" opacity="0.6"/>
+                                        <rect x="48" y="17" width="12" height="17" rx="2" fill="#10b981" opacity="0.5"/>
+                                        <rect x="68" y="8" width="12" height="26" rx="2" fill="#10b981" opacity="0.8"/>
+                                        <rect x="88" y="4" width="12" height="30" rx="2" fill="#059669"/>
+                                        <polyline points="14,19 34,13 54,16 74,7 94,3" fill="none" stroke="#4f46e5" stroke-width="1.8" stroke-linecap="round"/>
+                                        <circle cx="94" cy="3" r="2" fill="#4f46e5"/>
+                                    </svg>
+                                </div>
+                            </div>
+                        </div>
+                        <span class="absolute bottom-3 left-3 px-2.5 py-0.5 rounded-full bg-navy-950/90 border border-emerald-500/40 text-emerald-300 text-[10px] font-semibold">
+                            Data
+                        </span>
+                        <span class="absolute bottom-3 right-3 inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-navy-950/90 text-white text-[11px] font-medium opacity-0 group-hover:opacity-100 translate-y-1 group-hover:translate-y-0 transition-all">
+                            <i data-lucide="maximize-2" class="w-3 h-3 text-emerald-400"></i>
+                            Inspect
+                        </span>
+                    </div>
+                    <div class="p-6 flex-1 flex flex-col">
+                        <h3 class="font-display text-lg font-bold text-white group-hover:text-emerald-300 transition-colors mb-2">
+                            Data Entry &amp; Spreadsheet Automation
+                        </h3>
+                        <p class="text-slate-400 text-sm leading-relaxed mb-4 flex-1">
+                            Converted messy raw notes and fragmented receipts into a clean, color-coded Google Sheets / Excel tracker with KPI summary cards and visual charts.
+                        </p>
+                        <div class="flex flex-wrap items-center gap-2 pt-3 border-t border-slate-700/60">
+                            <span class="px-2.5 py-1 rounded-md bg-navy-950 text-slate-300 text-xs font-medium border border-slate-700/80">Google Sheets</span>
+                            <span class="px-2.5 py-1 rounded-md bg-navy-950 text-slate-300 text-xs font-medium border border-slate-700/80">Excel Formulas</span>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- Card 5: AI Websites & Landing Pages -->
+                <article class="portfolio-card group rounded-2xl bg-navy-900 border border-slate-700/70 overflow-hidden hover:border-indigo-500/50 transition-all duration-300 shadow-lg hover:shadow-indigo-500/10 cursor-pointer flex flex-col"
+                         data-category="web"
+                         data-id="5">
+                    <div class="relative overflow-hidden bg-gradient-to-br from-[#e7e2da] via-[#d7d0c4] to-[#c8bfb1] aspect-[4/3] p-4 flex items-center justify-center select-none">
+                        <!-- Laptop + Overlapping Mobile Frame -->
+                        <div class="relative w-full h-full flex items-center justify-center transition-transform duration-500 group-hover:scale-[1.03]">
+                            <!-- Laptop Frame -->
+                            <div class="w-[84%] -ml-4 flex flex-col items-center">
+                                <div class="w-full rounded-t-lg bg-slate-900 border-[3px] border-slate-800 p-2.5 shadow-2xl">
+                                    <div class="flex items-center justify-between mb-2">
+                                        <span class="text-[7px] font-bold text-emerald-400">NEXUS AI</span>
+                                        <div class="flex gap-1.5 text-[5.5px] text-slate-400">
+                                            <span>Features</span><span>Pricing</span>
+                                        </div>
+                                    </div>
+                                    <div class="text-[10px] font-display font-extrabold text-white leading-tight mb-1">
+                                        Automate Your Business With AI
+                                    </div>
+                                    <div class="h-1 w-3/4 bg-slate-700 rounded mb-2"></div>
+                                    <div class="inline-block px-2 py-0.5 rounded bg-emerald-500 text-navy-950 text-[6.5px] font-bold mb-2.5">
+                                        Get Started
+                                    </div>
+                                    <div class="grid grid-cols-3 gap-1.5">
+                                        <div class="rounded bg-slate-800/90 border border-slate-700 p-1.5">
+                                            <div class="w-2 h-2 rounded-full bg-emerald-400 mb-1"></div>
+                                            <div class="h-1 w-full bg-slate-500 rounded"></div>
+                                        </div>
+                                        <div class="rounded bg-slate-800/90 border border-slate-700 p-1.5">
+                                            <div class="w-2 h-2 rounded-full bg-indigo-400 mb-1"></div>
+                                            <div class="h-1 w-full bg-slate-500 rounded"></div>
+                                        </div>
+                                        <div class="rounded bg-slate-800/90 border border-slate-700 p-1.5">
+                                            <div class="w-2 h-2 rounded-full bg-teal-400 mb-1"></div>
+                                            <div class="h-1 w-full bg-slate-500 rounded"></div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="w-[108%] h-2 rounded-b-md bg-gradient-to-b from-slate-400 to-slate-600 shadow-lg"></div>
+                            </div>
+                            <!-- Overlapping Smartphone Frame -->
+                            <div class="absolute right-1 bottom-2 w-[26%] rounded-xl bg-slate-950 border-[2.5px] border-slate-700 p-1.5 shadow-2xl">
+                                <div class="w-6 h-0.5 bg-slate-700 rounded-full mx-auto mb-1.5"></div>
+                                <div class="text-[6.5px] font-extrabold text-white leading-tight mb-1">Automate With AI</div>
+                                <div class="w-full py-0.5 text-center rounded bg-emerald-500 text-navy-950 text-[5.5px] font-bold mb-1.5">Start</div>
+                                <div class="space-y-1">
+                                    <div class="h-3 rounded bg-slate-800 border border-slate-700"></div>
+                                    <div class="h-3 rounded bg-slate-800 border border-slate-700"></div>
+                                </div>
+                            </div>
+                        </div>
+                        <span class="absolute bottom-3 left-3 px-2.5 py-0.5 rounded-full bg-navy-950/90 border border-indigo-500/40 text-indigo-300 text-[10px] font-semibold">
+                            Web &amp; Apps
+                        </span>
+                        <span class="absolute bottom-3 right-3 inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-navy-950/90 text-white text-[11px] font-medium opacity-0 group-hover:opacity-100 translate-y-1 group-hover:translate-y-0 transition-all">
+                            <i data-lucide="maximize-2" class="w-3 h-3 text-indigo-400"></i>
+                            Inspect
+                        </span>
+                    </div>
+                    <div class="p-6 flex-1 flex flex-col">
+                        <h3 class="font-display text-lg font-bold text-white group-hover:text-indigo-300 transition-colors mb-2">
+                            AI Websites &amp; Landing Pages
+                        </h3>
+                        <p class="text-slate-400 text-sm leading-relaxed mb-4 flex-1">
+                            Responsive desktop and mobile business landing pages designed for fast deployment, clear service presentation, and conversion-focused CTAs.
+                        </p>
+                        <div class="flex flex-wrap items-center gap-2 pt-3 border-t border-slate-700/60">
+                            <span class="px-2.5 py-1 rounded-md bg-navy-950 text-slate-300 text-xs font-medium border border-slate-700/80">Framer / Webflow</span>
+                            <span class="px-2.5 py-1 rounded-md bg-navy-950 text-slate-300 text-xs font-medium border border-slate-700/80">Tailwind CSS</span>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- Card 6: AI Web Apps & MVP Prototypes -->
+                <article class="portfolio-card group rounded-2xl bg-navy-900 border border-slate-700/70 overflow-hidden hover:border-teal-500/50 transition-all duration-300 shadow-lg hover:shadow-teal-500/10 cursor-pointer flex flex-col"
+                         data-category="web"
+                         data-id="6">
+                    <div class="relative overflow-hidden bg-gradient-to-br from-[#0f172a] via-[#131c31] to-[#1e1b4b] aspect-[4/3] p-3.5 flex items-center justify-center select-none">
+                        <!-- Browser Window + Tablet Mockup -->
+                        <div class="relative w-full h-full flex items-center transition-transform duration-500 group-hover:scale-[1.03]">
+                            <!-- Desktop Browser Window -->
+                            <div class="w-[82%] h-[86%] rounded-lg bg-navy-950 border border-slate-700 shadow-2xl overflow-hidden flex flex-col">
+                                <div class="bg-slate-900 px-2 py-1 flex items-center gap-1 border-b border-slate-800">
+                                    <span class="w-1.5 h-1.5 rounded-full bg-rose-500"></span>
+                                    <span class="w-1.5 h-1.5 rounded-full bg-amber-500"></span>
+                                    <span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span>
+                                    <span class="ml-2 text-[6px] text-slate-400 font-medium">Nexus &bull; Habit &amp; Budget Tracker</span>
+                                </div>
+                                <div class="p-2.5 flex-1 flex flex-col gap-2">
+                                    <div class="grid grid-cols-2 gap-1.5">
+                                        <div class="rounded bg-slate-900 border border-slate-800 p-1.5">
+                                            <div class="text-[5.5px] text-slate-400">Monthly Budget</div>
+                                            <div class="text-[10px] font-bold text-white">$1,250</div>
+                                        </div>
+                                        <div class="rounded bg-slate-900 border border-slate-800 p-1.5">
+                                            <div class="text-[5.5px] text-slate-400">Habit Streak</div>
+                                            <div class="text-[10px] font-bold text-emerald-400">18 Day Streak</div>
+                                        </div>
+                                    </div>
+                                    <!-- Spending Curve SVG -->
+                                    <svg viewBox="0 0 140 42" class="w-full h-10 bg-slate-900/60 rounded border border-slate-800 p-1">
+                                        <defs>
+                                            <linearGradient id="curveGrad" x1="0" y1="0" x2="0" y2="1">
+                                                <stop offset="0%" stop-color="#10b981" stop-opacity="0.35"/>
+                                                <stop offset="100%" stop-color="#10b981" stop-opacity="0"/>
+                                            </linearGradient>
+                                        </defs>
+                                        <path d="M4 34 Q28 18 52 24 T100 12 T136 8 L136 40 L4 40 Z" fill="url(#curveGrad)"/>
+                                        <path d="M4 34 Q28 18 52 24 T100 12 T136 8" fill="none" stroke="#10b981" stroke-width="2" stroke-linecap="round"/>
+                                        <path d="M4 30 Q35 28 65 20 T136 16" fill="none" stroke="#6366f1" stroke-width="1.5" stroke-dasharray="3 2"/>
+                                    </svg>
+                                </div>
+                            </div>
+                            <!-- Overlapping Tablet Mockup -->
+                            <div class="absolute right-0 bottom-1 w-[34%] h-[68%] rounded-xl bg-slate-900 border-2 border-slate-600 shadow-2xl p-2 flex flex-col justify-between">
+                                <div class="text-[6.5px] font-bold text-white border-b border-slate-800 pb-1">Daily Habits</div>
+                                <div class="space-y-1.5 my-auto">
+                                    <div class="flex items-center justify-between text-[5.5px] text-slate-300">
+                                        <span>Python</span>
+                                        <span class="w-2.5 h-2.5 rounded-full bg-emerald-500 text-navy-950 flex items-center justify-center font-bold">&#10003;</span>
+                                    </div>
+                                    <div class="flex items-center justify-between text-[5.5px] text-slate-300">
+                                        <span>Design</span>
+                                        <span class="w-2.5 h-2.5 rounded-full bg-emerald-500 text-navy-950 flex items-center justify-center font-bold">&#10003;</span>
+                                    </div>
+                                    <div class="flex items-center justify-between text-[5.5px] text-slate-300">
+                                        <span>Reading</span>
+                                        <span class="w-2.5 h-2.5 rounded-full bg-emerald-500 text-navy-950 flex items-center justify-center font-bold">&#10003;</span>
+                                    </div>
+                                </div>
+                                <div class="h-1 w-full rounded bg-slate-800 overflow-hidden">
+                                    <div class="h-full w-4/5 bg-emerald-400"></div>
+                                </div>
+                            </div>
+                        </div>
+                        <span class="absolute bottom-3 left-3 px-2.5 py-0.5 rounded-full bg-navy-950/90 border border-teal-500/40 text-teal-300 text-[10px] font-semibold">
+                            Web &amp; Apps
+                        </span>
+                        <span class="absolute bottom-3 right-3 inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-navy-950/90 text-white text-[11px] font-medium opacity-0 group-hover:opacity-100 translate-y-1 group-hover:translate-y-0 transition-all">
+                            <i data-lucide="maximize-2" class="w-3 h-3 text-teal-400"></i>
+                            Inspect
+                        </span>
+                    </div>
+                    <div class="p-6 flex-1 flex flex-col">
+                        <h3 class="font-display text-lg font-bold text-white group-hover:text-teal-300 transition-colors mb-2">
+                            AI Web Apps &amp; MVP Prototypes
+                        </h3>
+                        <p class="text-slate-400 text-sm leading-relaxed mb-4 flex-1">
+                            Interactive web app prototypes featuring budget and habit tracking dashboards, live KPI summaries, and responsive desktop/tablet layouts.
+                        </p>
+                        <div class="flex flex-wrap items-center gap-2 pt-3 border-t border-slate-700/60">
+                            <span class="px-2.5 py-1 rounded-md bg-navy-950 text-slate-300 text-xs font-medium border border-slate-700/80">Python</span>
+                            <span class="px-2.5 py-1 rounded-md bg-navy-950 text-slate-300 text-xs font-medium border border-slate-700/80">Lovable / Bolt</span>
+                        </div>
+                    </div>
+                </article>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Services & Starter Packages Section -->
+    <section id="services" class="py-20 sm:py-24 border-b border-slate-800/60">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-2xl mx-auto mb-14">
+                <span class="text-emerald-400 text-xs sm:text-sm font-semibold uppercase tracking-widest">Services &amp; Packages</span>
+                <h2 class="font-display text-3xl sm:text-4xl font-bold text-white mt-2">Clear, Fixed-Scope Deliverables</h2>
+                <p class="text-slate-400 mt-3 text-sm sm:text-base">
+                    No hourly guesswork. Pick a focused starter package tailored to save you hours and upgrade your brand presentation.
+                </p>
+            </div>
+
+            <!-- 4 Core Service Cards -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                <!-- Service 1 -->
+                <div class="rounded-2xl bg-navy-900/90 border border-slate-800 p-6 flex flex-col hover:border-emerald-500/40 transition-colors">
+                    <div class="w-11 h-11 rounded-xl bg-emerald-500/15 border border-emerald-500/30 flex items-center justify-center text-emerald-400 mb-5">
+                        <i data-lucide="camera" class="w-5 h-5"></i>
+                    </div>
+                    <h3 class="font-display text-lg font-bold text-white mb-2">Product Photo Cleanup</h3>
+                    <p class="text-slate-400 text-sm mb-4">Turn basic phone snaps into clean, high-converting studio mockups for Amazon, Shopify, and ads.</p>
+                    <ul class="space-y-2 text-xs sm:text-sm text-slate-300 mb-6 flex-1">
+                        <li class="flex items-start gap-2"><i data-lucide="check" class="w-4 h-4 text-emerald-400 shrink-0 mt-0.5"></i><span>Background removal &amp; prop staging</span></li>
+                        <li class="flex items-start gap-2"><i data-lucide="check" class="w-4 h-4 text-emerald-400 shrink-0 mt-0.5"></i><span>Lighting &amp; color correction</span></li>
+                        <li class="flex items-start gap-2"><i data-lucide="check" class="w-4 h-4 text-emerald-400 shrink-0 mt-0.5"></i><span>Export in web &amp; ad-ready sizes</span></li>
+                    </ul>
+                    <div class="pt-4 border-t border-slate-800 flex items-center justify-between text-xs">
+                        <span class="text-slate-400">Turnaround</span>
+                        <span class="font-semibold text-emerald-400">24–48 Hours</span>
+                    </div>
+                </div>
+
+                <!-- Service 2 -->
+                <div class="rounded-2xl bg-navy-900/90 border border-slate-800 p-6 flex flex-col hover:border-indigo-500/40 transition-colors">
+                    <div class="w-11 h-11 rounded-xl bg-indigo-500/15 border border-indigo-500/30 flex items-center justify-center text-indigo-400 mb-5">
+                        <i data-lucide="layers" class="w-5 h-5"></i>
+                    </div>
+                    <h3 class="font-display text-lg font-bold text-white mb-2">Social Media Carousels</h3>
+                    <p class="text-slate-400 text-sm mb-4">Clean, branded 5-slide Instagram &amp; LinkedIn carousels paired with engaging captions.</p>
+                    <ul class="space-y-2 text-xs sm:text-sm text-slate-300 mb-6 flex-1">
+                        <li class="flex items-start gap-2"><i data-lucide="check" class="w-4 h-4 text-indigo-400 shrink-0 mt-0.5"></i><span>Hook slide + structured breakdown</span></li>
+                        <li class="flex items-start gap-2"><i data-lucide="check" class="w-4 h-4 text-indigo-400 shrink-0 mt-0.5"></i><span>Brand-matched Canva templates</span></li>
+                        <li class="flex items-start gap-2"><i data-lucide="check" class="w-4 h-4 text-indigo-400 shrink-0 mt-0.5"></i><span>Ready-to-post captions &amp; CTA</span></li>
+                    </ul>
+                    <div class="pt-4 border-t border-slate-800 flex items-center justify-between text-xs">
+                        <span class="text-slate-400">Turnaround</span>
+                        <span class="font-semibold text-indigo-400">2–3 Days</span>
+                    </div>
+                </div>
+
+                <!-- Service 3 -->
+                <div class="rounded-2xl bg-navy-900/90 border border-slate-800 p-6 flex flex-col hover:border-teal-500/40 transition-colors">
+                    <div class="w-11 h-11 rounded-xl bg-teal-500/15 border border-teal-500/30 flex items-center justify-center text-teal-400 mb-5">
+                        <i data-lucide="file-text" class="w-5 h-5"></i>
+                    </div>
+                    <h3 class="font-display text-lg font-bold text-white mb-2">Resume &amp; LinkedIn</h3>
+                    <p class="text-slate-400 text-sm mb-4">Modern, ATS-friendly resume redesigns with stronger bullet points and matching LinkedIn copy.</p>
+                    <ul class="space-y-2 text-xs sm:text-sm text-slate-300 mb-6 flex-1">
+                        <li class="flex items-start gap-2"><i data-lucide="check" class="w-4 h-4 text-teal-400 shrink-0 mt-0.5"></i><span>Clean ATS-compliant layout (PDF)</span></li>
+                        <li class="flex items-start gap-2"><i data-lucide="check" class="w-4 h-4 text-teal-400 shrink-0 mt-0.5"></i><span>Impact-focused bullet rewrites</span></li>
+                        <li class="flex items-start gap-2"><i data-lucide="check" class="w-4 h-4 text-teal-400 shrink-0 mt-0.5"></i><span>LinkedIn headline &amp; About section</span></li>
+                    </ul>
+                    <div class="pt-4 border-t border-slate-800 flex items-center justify-between text-xs">
+                        <span class="text-slate-400">Turnaround</span>
+                        <span class="font-semibold text-teal-400">24–48 Hours</span>
+                    </div>
+                </div>
+
+                <!-- Service 4 -->
+                <div class="rounded-2xl bg-navy-900/90 border border-slate-800 p-6 flex flex-col hover:border-emerald-500/40 transition-colors">
+                    <div class="w-11 h-11 rounded-xl bg-emerald-500/15 border border-emerald-500/30 flex items-center justify-center text-emerald-400 mb-5">
+                        <i data-lucide="table-2" class="w-5 h-5"></i>
+                    </div>
+                    <h3 class="font-display text-lg font-bold text-white mb-2">Data &amp; KPI Dashboards</h3>
+                    <p class="text-slate-400 text-sm mb-4">Convert messy PDFs, notes, and lists into clean, formula-driven Google Sheets or Excel trackers.</p>
+                    <ul class="space-y-2 text-xs sm:text-sm text-slate-300 mb-6 flex-1">
+                        <li class="flex items-start gap-2"><i data-lucide="check" class="w-4 h-4 text-emerald-400 shrink-0 mt-0.5"></i><span>Structured cleaning &amp; deduplication</span></li>
+                        <li class="flex items-start gap-2"><i data-lucide="check" class="w-4 h-4 text-emerald-400 shrink-0 mt-0.5"></i><span>KPI cards &amp; conditional formatting</span></li>
+                        <li class="flex items-start gap-2"><i data-lucide="check" class="w-4 h-4 text-emerald-400 shrink-0 mt-0.5"></i><span>Summary charts for quick review</span></li>
+                    </ul>
+                    <div class="pt-4 border-t border-slate-800 flex items-center justify-between text-xs">
+                        <span class="text-slate-400">Turnaround</span>
+                        <span class="font-semibold text-emerald-400">2–3 Days</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Add-On Banner: Simple AI-Assisted Websites -->
+            <div class="mt-8 rounded-2xl bg-gradient-to-r from-navy-800 via-navy-800 to-indigo-950/60 border border-slate-700/80 p-6 sm:p-8 flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
+                <div class="flex items-start gap-4">
+                    <div class="w-12 h-12 rounded-xl bg-indigo-500/20 border border-indigo-400/30 flex items-center justify-center text-indigo-300 shrink-0">
+                        <i data-lucide="globe" class="w-6 h-6"></i>
+                    </div>
+                    <div>
+                        <span class="text-xs font-semibold uppercase tracking-wider text-indigo-300">Add-On Capability</span>
+                        <h3 class="font-display text-xl font-bold text-white mt-0.5">Simple AI-Assisted Websites &amp; Landing Pages</h3>
+                        <p class="text-slate-300 text-sm mt-1 max-w-2xl">
+                            Need a clean 1-page portfolio, business landing page, or digital menu? I build fast, mobile-responsive starter sites using modern AI-assisted workflows.
+                        </p>
+                    </div>
+                </div>
+                <a href="#contact" class="shrink-0 inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-indigo-500 text-white font-semibold text-sm hover:bg-indigo-400 transition-colors">
+                    <span>Request a Quote</span>
+                    <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="py-20 sm:py-24 bg-navy-900/40 border-b border-slate-800/60">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+                <!-- Left Column: Bio -->
+                <div class="lg:col-span-7 space-y-5">
+                    <span class="text-emerald-400 text-xs sm:text-sm font-semibold uppercase tracking-widest">About Me</span>
+                    <h2 class="font-display text-3xl sm:text-4xl font-bold text-white leading-tight">
+                        Combining Computer Science Fundamentals With Modern AI Workflows
+                    </h2>
+                    <p class="text-slate-300 leading-relaxed text-sm sm:text-base">
+                        I am a first-year <strong class="text-white">B.Sc. Computer Science (Specialization: Cybersecurity)</strong> student at <strong class="text-white">SRMIST, Vadapalani Campus</strong>, Chennai. Alongside my studies, I help clients get clean, practical digital deliverables done quickly by pairing structured thinking with today's best AI tools.
+                    </p>
+                    <p class="text-slate-400 leading-relaxed text-sm sm:text-base">
+                        I also build practical software utilities in Python—including a personal <strong class="text-slate-200">Budget Tracker</strong> (with monthly budget caps and pie-chart summaries) and a <strong class="text-slate-200">Habit Tracker</strong>—and hold a <strong class="text-slate-200">Udemy Python Course Completion Certificate (2026)</strong>.
+                    </p>
+
+                    <!-- Tech & Tool Stack Pills -->
+                    <div class="pt-3">
+                        <h3 class="text-xs font-semibold uppercase tracking-wider text-slate-400 mb-3">Core Tools &amp; Stack</h3>
+                        <div class="flex flex-wrap gap-2">
+                            <span class="px-3 py-1.5 rounded-lg bg-slate-800 border border-slate-700 text-slate-200 text-xs font-medium">ChatGPT</span>
+                            <span class="px-3 py-1.5 rounded-lg bg-slate-800 border border-slate-700 text-slate-200 text-xs font-medium">Gemini</span>
+                            <span class="px-3 py-1.5 rounded-lg bg-slate-800 border border-slate-700 text-slate-200 text-xs font-medium">Claude</span>
+                            <span class="px-3 py-1.5 rounded-lg bg-slate-800 border border-slate-700 text-slate-200 text-xs font-medium">Canva AI</span>
+                            <span class="px-3 py-1.5 rounded-lg bg-slate-800 border border-slate-700 text-slate-200 text-xs font-medium">Photoroom</span>
+                            <span class="px-3 py-1.5 rounded-lg bg-slate-800 border border-slate-700 text-slate-200 text-xs font-medium">Google Sheets / Excel</span>
+                            <span class="px-3 py-1.5 rounded-lg bg-slate-800 border border-slate-700 text-slate-200 text-xs font-medium">Python &amp; VS Code</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right Column: Highlight Cards -->
+                <div class="lg:col-span-5 grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div class="rounded-2xl bg-navy-800/90 border border-slate-700/80 p-5">
+                        <i data-lucide="graduation-cap" class="w-6 h-6 text-emerald-400 mb-3"></i>
+                        <h4 class="font-display font-bold text-white text-base">B.Sc. CS (Cybersecurity)</h4>
+                        <p class="text-slate-400 text-xs mt-1">SRMIST, Vadapalani Campus &bull; Expected 2029</p>
+                    </div>
+                    <div class="rounded-2xl bg-navy-800/90 border border-slate-700/80 p-5">
+                        <i data-lucide="award" class="w-6 h-6 text-indigo-400 mb-3"></i>
+                        <h4 class="font-display font-bold text-white text-base">Python Certified</h4>
+                        <p class="text-slate-400 text-xs mt-1">Udemy Course Completion Certificate (2026)</p>
+                    </div>
+                    <div class="rounded-2xl bg-navy-800/90 border border-slate-700/80 p-5">
+                        <i data-lucide="code-2" class="w-6 h-6 text-teal-400 mb-3"></i>
+                        <h4 class="font-display font-bold text-white text-base">Python Projects</h4>
+                        <p class="text-slate-400 text-xs mt-1">Budget Tracker &amp; Habit Tracker built in VS Code</p>
+                    </div>
+                    <div class="rounded-2xl bg-navy-800/90 border border-slate-700/80 p-5">
+                        <i data-lucide="map-pin" class="w-6 h-6 text-emerald-400 mb-3"></i>
+                        <h4 class="font-display font-bold text-white text-base">Chennai, India</h4>
+                        <p class="text-slate-400 text-xs mt-1">Working remotely with local &amp; global clients</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="py-20 sm:py-24">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-10">
+                <!-- Contact Details -->
+                <div class="lg:col-span-5 space-y-6">
+                    <div>
+                        <span class="text-emerald-400 text-xs sm:text-sm font-semibold uppercase tracking-widest">Get In Touch</span>
+                        <h2 class="font-display text-3xl sm:text-4xl font-bold text-white mt-2">Ready to Start Your Project?</h2>
+                        <p class="text-slate-400 mt-3 text-sm sm:text-base leading-relaxed">
+                            Send over a quick note about what you need—whether it's cleaning up product photos, designing a carousel pack, revamping a resume, or organizing messy spreadsheets.
+                        </p>
+                    </div>
+
+                    <div class="space-y-4 pt-2">
+                        <a href="mailto:jojosh12935@gmail.com" class="flex items-center gap-4 p-4 rounded-xl bg-navy-900/90 border border-slate-800 hover:border-emerald-500/40 transition-colors group">
+                            <div class="w-11 h-11 rounded-lg bg-emerald-500/15 flex items-center justify-center text-emerald-400 group-hover:scale-105 transition-transform">
+                                <i data-lucide="mail" class="w-5 h-5"></i>
+                            </div>
+                            <div>
+                                <span class="text-xs text-slate-400 block">Email</span>
+                                <span class="text-sm sm:text-base font-semibold text-white group-hover:text-emerald-300 transition-colors">jojosh12935@gmail.com</span>
+                            </div>
+                        </a>
+
+                        <a href="tel:+916382650490" class="flex items-center gap-4 p-4 rounded-xl bg-navy-900/90 border border-slate-800 hover:border-indigo-500/40 transition-colors group">
+                            <div class="w-11 h-11 rounded-lg bg-indigo-500/15 flex items-center justify-center text-indigo-400 group-hover:scale-105 transition-transform">
+                                <i data-lucide="phone" class="w-5 h-5"></i>
+                            </div>
+                            <div>
+                                <span class="text-xs text-slate-400 block">Phone / WhatsApp</span>
+                                <span class="text-sm sm:text-base font-semibold text-white group-hover:text-indigo-300 transition-colors">+91 6382650490</span>
+                            </div>
+                        </a>
+
+                        <div class="flex items-center gap-4 p-4 rounded-xl bg-navy-900/90 border border-slate-800">
+                            <div class="w-11 h-11 rounded-lg bg-teal-500/15 flex items-center justify-center text-teal-400">
+                                <i data-lucide="map-pin" class="w-5 h-5"></i>
+                            </div>
+                            <div>
+                                <span class="text-xs text-slate-400 block">Location</span>
+                                <span class="text-sm sm:text-base font-semibold text-white">Chennai, Tamil Nadu, India</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Inquiry Form -->
+                <div class="lg:col-span-7">
+                    <form id="contact-form" class="rounded-2xl bg-navy-900/90 border border-slate-800 p-6 sm:p-8 space-y-5 shadow-xl">
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                            <div>
+                                <label for="name" class="block text-xs font-semibold text-slate-300 uppercase tracking-wider mb-2">Your Name</label>
+                                <input type="text" id="name" required placeholder="e.g. Priya Sharma"
+                                       class="w-full px-4 py-3 rounded-xl bg-navy-950 border border-slate-700 text-white placeholder-slate-500 text-sm focus:outline-none focus:border-emerald-500 transition-colors">
+                            </div>
+                            <div>
+                                <label for="email" class="block text-xs font-semibold text-slate-300 uppercase tracking-wider mb-2">Email Address</label>
+                                <input type="email" id="email" required placeholder="you@example.com"
+                                       class="w-full px-4 py-3 rounded-xl bg-navy-950 border border-slate-700 text-white placeholder-slate-500 text-sm focus:outline-none focus:border-emerald-500 transition-colors">
+                            </div>
+                        </div>
+
+                        <div>
+                            <label for="service" class="block text-xs font-semibold text-slate-300 uppercase tracking-wider mb-2">Service Needed</label>
+                            <select id="service"
+                                    class="w-full px-4 py-3 rounded-xl bg-navy-950 border border-slate-700 text-white text-sm focus:outline-none focus:border-emerald-500 transition-colors">
+                                <option value="Product Photo Cleanup & Mockups">Product Photo Cleanup &amp; Commercial Mockups</option>
+                                <option value="Social Media Carousel Design">Social Media Carousel Design (5-Slide Pack)</option>
+                                <option value="Resume & LinkedIn Makeover">Resume &amp; LinkedIn Profile Makeover</option>
+                                <option value="Data Entry & Spreadsheet Automation">Data Entry &amp; KPI Spreadsheet Dashboard</option>
+                                <option value="Simple AI-Assisted Website">Simple AI-Assisted Website / Landing Page</option>
+                            </select>
+                        </div>
+
+                        <div>
+                            <label for="message" class="block text-xs font-semibold text-slate-300 uppercase tracking-wider mb-2">Project Details</label>
+                            <textarea id="message" rows="4" required placeholder="Briefly describe what you need, your timeline, and any links or sample files..."
+                                      class="w-full px-4 py-3 rounded-xl bg-navy-950 border border-slate-700 text-white placeholder-slate-500 text-sm focus:outline-none focus:border-emerald-500 transition-colors resize-none"></textarea>
+                        </div>
+
+                        <button type="submit"
+                                class="w-full inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl bg-gradient-to-r from-emerald-500 to-teal-500 text-navy-950 font-bold text-sm hover:from-emerald-400 hover:to-teal-400 transition-all shadow-lg shadow-emerald-500/20">
+                            <span>Send Project Inquiry</span>
+                            <i data-lucide="send" class="w-4 h-4"></i>
+                        </button>
+
+                        <!-- Confirmation Toast / Message Box (no alert()) -->
+                        <div id="form-success" class="hidden rounded-xl bg-emerald-500/15 border border-emerald-500/40 p-4 text-sm text-emerald-300 flex items-center gap-3">
+                            <i data-lucide="check-circle-2" class="w-5 h-5 shrink-0"></i>
+                            <span>Thanks! Your message is ready to send via your email client, or you can reach out directly at <strong>jojosh12935@gmail.com</strong>.</span>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="border-t border-slate-800/80 bg-navy-950 py-8">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs sm:text-sm text-slate-400">
+            <p>&copy; 2026 <strong class="text-slate-200">Joshua Thimothi</strong>. All rights reserved.</p>
+            <div class="flex items-center gap-5">
+                <a href="#portfolio" class="hover:text-emerald-400 transition-colors">Portfolio</a>
+                <a href="#services" class="hover:text-emerald-400 transition-colors">Services</a>
+                <a href="mailto:jojosh12935@gmail.com" class="hover:text-emerald-400 transition-colors">jojosh12935@gmail.com</a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Full-Screen Lightbox Modal -->
+    <div id="lightbox-modal" class="hidden fixed inset-0 z-50 bg-navy-950/90 backdrop-blur-md flex items-center justify-center p-4 sm:p-6 overflow-y-auto">
+        <div class="modal-enter relative w-full max-w-5xl rounded-2xl bg-navy-900 border border-slate-700/90 shadow-2xl overflow-hidden my-auto">
+            <!-- Modal Header -->
+            <div class="flex items-center justify-between px-5 sm:px-6 py-4 border-b border-slate-800">
+                <div class="flex items-center gap-3">
+                    <span id="modal-category" class="px-2.5 py-1 rounded-full bg-emerald-500/15 border border-emerald-500/30 text-emerald-300 text-xs font-semibold"></span>
+                    <h3 id="modal-title" class="font-display font-bold text-white text-base sm:text-lg truncate"></h3>
+                </div>
+                <button id="modal-close" aria-label="Close modal" class="p-2 rounded-lg text-slate-400 hover:bg-slate-800 hover:text-white transition-colors">
+                    <i data-lucide="x" class="w-5 h-5"></i>
+                </button>
+            </div>
+
+            <!-- Modal Body -->
+            <div class="p-5 sm:p-6 space-y-6 max-h-[82vh] overflow-y-auto">
+                <!-- Full Mockup Preview Container (Zero broken images) -->
+                <div id="modal-mockup-stage" class="rounded-xl overflow-hidden bg-slate-950 border border-slate-800 aspect-[16/9] max-h-[54vh] w-full flex items-center justify-center">
+                </div>
+
+                <!-- Project Details Grid -->
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-4 text-sm">
+                    <div class="rounded-xl bg-navy-950/80 border border-slate-800 p-4">
+                        <h4 class="font-semibold text-emerald-400 text-xs uppercase tracking-wider mb-1.5">Project Goal</h4>
+                        <p id="modal-goal" class="text-slate-300 leading-relaxed"></p>
+                    </div>
+                    <div class="rounded-xl bg-navy-950/80 border border-slate-800 p-4">
+                        <h4 class="font-semibold text-indigo-400 text-xs uppercase tracking-wider mb-1.5">Process &amp; Tools</h4>
+                        <p id="modal-process" class="text-slate-300 leading-relaxed"></p>
+                    </div>
+                    <div class="rounded-xl bg-navy-950/80 border border-slate-800 p-4">
+                        <h4 class="font-semibold text-teal-400 text-xs uppercase tracking-wider mb-1.5">Deliverable Breakdown</h4>
+                        <p id="modal-result" class="text-slate-300 leading-relaxed"></p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Initialize Lucide icons
+        lucide.createIcons();
+
+        // Portfolio Modal Data (self-contained HTML/CSS/SVG previews cloned directly from each card)
+        const portfolioData = {
+            1: {
+                category: "Design & Photo",
+                title: "Product Photo Cleanup & Mockups",
+                goal: "Turn an amateur smartphone photo taken on a cluttered kitchen counter into a clean, high-trust commercial product image suitable for e-commerce listings and paid ads.",
+                process: "Isolated the amber pump bottle using AI background removal, rebuilt studio lighting and glass reflections, and staged the product on a natural travertine stone pedestal with eucalyptus accents using Photoroom & Canva AI.",
+                result: "Commercial-ready 4K e-commerce mockup with natural shadows, water-ripple depth, and clean color grading—ready for Amazon, Shopify, and Instagram product feeds."
+            },
+            2: {
+                category: "Content",
+                title: "Social Media Carousels & Posts",
+                goal: "Create a high-retention educational carousel for Instagram and LinkedIn explaining practical AI workflows that save business owners 15+ hours per week.",
+                process: "Structured the copy into a scroll-stopping hook slide, three visual workflow breakdowns (Lead Capture, Content Repurposing, Email Assistant), and a clear CTA slide using Canva AI, ChatGPT, and Claude.",
+                result: "Cohesive 5-slide branded carousel pack with clean visual hierarchy, alternating contrast slides for readability, and ready-to-publish engagement copy."
+            },
+            3: {
+                category: "Career",
+                title: "Resume & LinkedIn Makeover",
+                goal: "Transform a dense, unformatted Word resume into a clean, scannable, ATS-friendly executive CV with a matching LinkedIn profile refresh.",
+                process: "Audited layout hierarchy, replaced walls of text with structured core competency tags and metric-driven bullet points, and refined the LinkedIn headline and About summary using Claude and modern PDF formatting.",
+                result: "A polished, ATS-compliant 1-page resume design alongside an aligned LinkedIn profile card ready for immediate job applications and recruiter outreach."
+            },
+            4: {
+                category: "Data",
+                title: "Data Entry & Spreadsheet Automation",
+                goal: "Convert scattered notes, unorganized invoices, and fragmented text records into a structured, executive-ready sales and operations tracker.",
+                process: "Cleaned and standardized raw inputs, built automated summary formulas for Revenue, Orders, and Average Order Value, and added conditional status badges and charts using Google Sheets, Excel, and ChatGPT.",
+                result: "Interactive KPI dashboard with color-coded Completed/Pending tags, category breakdown bars, and monthly trend visualizations for instant decision-making."
+            },
+            5: {
+                category: "Web & Apps",
+                title: "AI Websites & Landing Pages",
+                goal: "Deliver a modern, mobile-first business landing page that clearly communicates an AI automation offer and converts visitors into inquiries.",
+                process: "Generated layout wireframes, copy hierarchy, and responsive desktop/mobile views using AI-assisted web builders (Framer/Webflow) and clean Tailwind CSS styling.",
+                result: "Fast, SEO-friendly, responsive website showcased across laptop and mobile devices with clear hero CTAs and social proof sections."
+            },
+            6: {
+                category: "Web & Apps",
+                title: "AI Web Apps & MVP Prototypes",
+                goal: "Bring personal productivity ideas—habit and budget tracking—to life as an interactive web app dashboard prototype.",
+                process: "Combined Python backend logic with AI-assisted frontend prototyping (Lovable/Bolt) to build interactive spending charts, streak trackers, and clean dark-mode UI cards.",
+                result: "A functional, responsive MVP dashboard across desktop and tablet screens demonstrating rapid SaaS prototype execution."
+            }
+        };
+
+        // Mobile Menu Toggle
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        mobileMenuBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+        document.querySelectorAll('.mobile-link').forEach(link => {
+            link.addEventListener('click', () => mobileMenu.classList.add('hidden'));
+        });
+
+        // Portfolio Filtering
+        const filterButtons = document.querySelectorAll('.filter-btn');
+        const portfolioCards = document.querySelectorAll('.portfolio-card');
+
+        filterButtons.forEach(btn => {
+            btn.addEventListener('click', () => {
+                const filter = btn.dataset.filter;
+
+                // Update active pill styles
+                filterButtons.forEach(b => {
+                    b.classList.remove('bg-emerald-500', 'text-navy-950', 'shadow-md', 'shadow-emerald-500/20');
+                    b.classList.add('bg-slate-800/90', 'text-slate-300', 'border', 'border-slate-700/80');
+                });
+                btn.classList.remove('bg-slate-800/90', 'text-slate-300', 'border', 'border-slate-700/80');
+                btn.classList.add('bg-emerald-500', 'text-navy-950', 'shadow-md', 'shadow-emerald-500/20');
+
+                // Show/hide cards
+                portfolioCards.forEach(card => {
+                    if (filter === 'all' || card.dataset.category === filter) {
+                        card.classList.remove('hidden');
+                    } else {
+                        card.classList.add('hidden');
+                    }
+                });
+            });
+        });
+
+        // Lightbox Modal Logic
+        const modal = document.getElementById('lightbox-modal');
+        const modalClose = document.getElementById('modal-close');
+        const modalCategory = document.getElementById('modal-category');
+        const modalTitle = document.getElementById('modal-title');
+        const modalMockupStage = document.getElementById('modal-mockup-stage');
+        const modalGoal = document.getElementById('modal-goal');
+        const modalProcess = document.getElementById('modal-process');
+        const modalResult = document.getElementById('modal-result');
+
+        function openModal(id) {
+            const item = portfolioData[id];
+            const card = document.querySelector(`.portfolio-card[data-id="${id}"]`);
+            if (!item || !card) return;
+
+            modalCategory.textContent = item.category;
+            modalTitle.textContent = item.title;
+
+            // Clone the card's crisp HTML/CSS/SVG preview directly into the lightbox
+            const previewSource = card.firstElementChild.cloneNode(true);
+            previewSource.className = 'relative w-full h-full flex items-center justify-center overflow-hidden select-none ' +
+                (id == '2' ? 'bg-gradient-to-br from-[#061820] via-[#0a232e] to-[#0f172a] p-6' :
+                 id == '3' ? 'bg-slate-200 p-6' :
+                 id == '4' ? 'bg-slate-100 p-6' :
+                 id == '5' ? 'bg-gradient-to-br from-[#e7e2da] via-[#d7d0c4] to-[#c8bfb1] p-6' :
+                 id == '6' ? 'bg-gradient-to-br from-[#0f172a] via-[#131c31] to-[#1e1b4b] p-6' : 'bg-slate-950');
+            // Remove overlay corner badges inside enlarged modal view
+            previewSource.querySelectorAll('span.absolute.bottom-3').forEach(el => el.remove());
+            modalMockupStage.innerHTML = '';
+            modalMockupStage.appendChild(previewSource);
+
+            modalGoal.textContent = item.goal;
+            modalProcess.textContent = item.process;
+            modalResult.textContent = item.result;
+            modal.classList.remove('hidden');
+            document.body.classList.add('overflow-hidden');
+        }
+
+        function closeModal() {
+            modal.classList.add('hidden');
+            document.body.classList.remove('overflow-hidden');
+        }
+
+        portfolioCards.forEach(card => {
+            card.addEventListener('click', () => openModal(card.dataset.id));
+        });
+
+        modalClose.addEventListener('click', closeModal);
+        modal.addEventListener('click', (e) => {
+            if (e.target === modal) closeModal();
+        });
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape' && !modal.classList.contains('hidden')) closeModal();
+        });
+
+        // Contact Form Submission (opens mailto + shows confirmation box)
+        const contactForm = document.getElementById('contact-form');
+        const formSuccess = document.getElementById('form-success');
+
+        contactForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            const name = document.getElementById('name').value.trim();
+            const email = document.getElementById('email').value.trim();
+            const service = document.getElementById('service').value;
+            const message = document.getElementById('message').value.trim();
+
+            const subject = encodeURIComponent(`Freelance Inquiry: ${service} — ${name}`);
+            const body = encodeURIComponent(`Hi Joshua,\n\nName: ${name}\nEmail: ${email}\nService: ${service}\n\nProject Details:\n${message}`);
+            window.location.href = `mailto:jojosh12935@gmail.com?subject=${subject}&body=${body}`;
+
+            formSuccess.classList.remove('hidden');
+            contactForm.reset();
+        });
+    </script>
+</body>
+</html>
